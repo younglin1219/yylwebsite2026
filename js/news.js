@@ -64,5 +64,4 @@ function prevPage() {
     renderNews();
   }
 }
-
 document.addEventListener("DOMContentLoaded", renderNews);
