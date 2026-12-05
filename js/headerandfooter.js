@@ -1,23 +1,25 @@
 document.addEventListener("DOMContentLoaded", () => {
   // 載入導覽列
-  fetch('pages/header.html')
+  fetch("pages/header.html")
     .then(response => {
-      if (!response.ok) throw new Error('找不到導覽列檔案');
+      if (!response.ok) throw new Error("找不到 pages/header.html");
       return response.text();
     })
     .then(data => {
-      document.getElementById('navbar-wrapper').innerHTML = data;
+      const navbar = document.getElementById("navbar-wrapper");
+      if (navbar) navbar.innerHTML = data;
     })
-    .catch(error => console.error('載入導覽列失敗:', error));
+    .catch(error => console.error("載入導覽列失敗:", error));
 
-  // 載入頁尾
-  fetch('pages/footer.html')
+  // 載入頁尾（請確認檔案路徑是否為 pages/footer.html）
+  fetch("pages/footer.html")
     .then(response => {
-      if (!response.ok) throw new Error('找不到頁尾檔案');
+      if (!response.ok) throw new Error("找不到 pages/footer.html");
       return response.text();
     })
     .then(data => {
-      document.getElementById('footer-container').innerHTML = data;
+      const footer = document.getElementById("footer-container");
+      if (footer) footer.innerHTML = data;
     })
-    .catch(error => console.error('載入頁尾失敗:', error));
+    .catch(error => console.error("載入頁尾失敗:", error));
 });
